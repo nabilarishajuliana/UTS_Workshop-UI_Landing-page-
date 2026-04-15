@@ -37,18 +37,32 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       e.preventDefault();
       const navHeight = navbar.offsetHeight;
       const targetTop = target.getBoundingClientRect().top + window.scrollY - navHeight;
-
-      window.scrollTo({
-        top: targetTop,
-        behavior: 'smooth'
-      });
+      window.scrollTo({ top: targetTop, behavior: 'smooth' });
     }
   });
 });
 
 
 // ══════════════════════════════════════
-// 04 SCROLL REVEAL — elemen fade-in saat masuk viewport
+// 04 SLIDE-IN — Feature Quote Left
+// Teks slide dari kiri, cards slide dari kanan
+// ══════════════════════════════════════
+const slideObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('slide-in');
+      slideObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.feature-left-text, .stacked-cards').forEach(el => {
+  slideObserver.observe(el);
+});
+
+
+// ══════════════════════════════════════
+// 05 SCROLL REVEAL — elemen fade-in saat masuk viewport
 // ══════════════════════════════════════
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -58,10 +72,10 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.1 });
 
 const revealEls = document.querySelectorAll(
-  '.testimonial-quote, .feature-left-text, .feature-right-text, .post-card, #cta-form h2, .footer-nav'
+  '.testimonial-quote, .fsr-right, .post-card, #cta-form h2, .footer-nav, .fsr-left'
 );
 
 revealEls.forEach(el => {
