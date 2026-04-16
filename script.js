@@ -24,6 +24,11 @@ document.querySelectorAll('.nav-links a').forEach(link => {
   });
 });
 
+// Tutup menu kalau btn-signup diklik
+document.querySelector('.btn-signup')?.addEventListener('click', () => {
+  navbar.classList.remove('open');
+});
+
 
 // ══════════════════════════════════════
 // 03 SMOOTH SCROLL — untuk anchor link (#section-id)
